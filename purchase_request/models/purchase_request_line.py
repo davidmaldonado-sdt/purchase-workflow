@@ -21,6 +21,9 @@ class PurchaseRequestLine(models.Model):
     _order = "id desc"
 
     name = fields.Char(string="Description", tracking=True)
+    observaciones = fields.Text(
+    string="Observaciones",
+    tracking=True)
     product_uom_id = fields.Many2one(
         comodel_name="uom.uom",
         string="UoM",

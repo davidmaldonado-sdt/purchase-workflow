@@ -40,6 +40,7 @@
                     <button
                         name="%(action_purchase_request_line_make_purchase_order)d"
                         invisible="state not in ('approved', 'in_progress')"
+                        groups="solicitudes_compras.group_responsable_compras" 
                         string="Create RFQ"
                         type="action"
                     />
@@ -51,6 +52,10 @@
                         class="oe_highlight"
                         groups="purchase_request.group_purchase_request_manager"
                     />
+                    <xpath expr="//header//button[@name='button_rejected']" position="attributes">
+                        <attribute name="invisible"></attribute>
+                    </xpath>
+
                     <button
                         name="button_rejected"
                         invisible="state not in ('to_approve', 'approved', 'in_progress')"
@@ -179,10 +184,11 @@
                                     />
                                     <field
                                         name="analytic_distribution"
+                                        string="Centros de costo"
                                         widget="analytic_distribution"
                                         groups="analytic.group_analytic_accounting"
                                         options="{'product_field': 'product_id', 'business_domain': 'purchase_order'}"
-                                        optional="hide"
+                                        
                                     />
                                     <field name="date_required" />
                                     <field name="estimated_cost" widget="monetary" />
